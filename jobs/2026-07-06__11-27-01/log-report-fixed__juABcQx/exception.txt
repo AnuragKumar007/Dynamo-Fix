@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 350, in run
+    await self._prepare()
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1097, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1103, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "C:\Users\Anurag\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 859, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report-fixed__juabcqx__env --project-directory C:\Users\Anurag\Downloads\log-report-fixed\environment -f C:\Users\Anurag\AppData\Local\Temp\tmpd0se4y95\log-report-fixed__juABcQx__env-docker-compose-resources.json -f C:\Users\Anurag\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Anurag\AppData\Local\Temp\tmp4ozp7qik\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report-fixed__juabcqx__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 609B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 259B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+#3 ERROR: docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c: not found
+------
+ > [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+
+   2 |     
+
+   3 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5
+
+--------------------
+
+failed to solve: python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c: failed to resolve source metadata for docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c: docker.io/library/python:3.12-slim-bookworm@sha256:2f4d1d0b3c4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c: not found
+
+. Stderr: None. 
